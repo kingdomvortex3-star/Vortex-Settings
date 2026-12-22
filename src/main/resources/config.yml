@@ -1,0 +1,26 @@
+
+settings:
+  autosave: true
+
+  defaults:
+    public_chat: true
+    private_messages: true
+    tpa_requests: true
+    mobs_disabled: false
+    notifications: true
+    scoreboard: true
+    sounds: true
+    auction_notifications: true
+    payment_notifications: true
+
+mob-settings:
+  enabled: true
+
+  # Jarak perlindungan di sekitar pemain yang mengaktifkan Mob Disabled.
+  radius: 32
+
+  # Hanya dunia yang tercantum di sini yang menggunakan fitur ini.
+  worlds:
+    - world
+    - world_nether
+    - world_the_end
