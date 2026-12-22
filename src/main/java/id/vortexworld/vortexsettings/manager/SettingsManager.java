@@ -31,15 +31,27 @@ public class SettingsManager {
         cache.put(uuid, new ConcurrentHashMap<>(settings));
     }
 
+    public boolean isLoaded(Player player) {
+        return cache.containsKey(player.getUniqueId());
+    }
+
     public boolean getSetting(Player player, String setting) {
-        Map<String, Boolean> settings =
-                cache.get(player.getUniqueId());
+        Map<String, Boolean> settings = cache.get(player.getUniqueId());
 
         if (settings == null) {
-            return true;
+            return plugin.getConfig().getBoolean(
+                    "settings.defaults." + setting,
+                    true
+            );
         }
 
-        return settings.getOrDefault(setting, true);
+        return settings.getOrDefault(
+                setting,
+                plugin.getConfig().getBoolean(
+                        "settings.defaults." + setting,
+                        true
+                )
+        );
     }
 
     public void setSetting(
@@ -49,11 +61,12 @@ public class SettingsManager {
     ) {
         UUID uuid = player.getUniqueId();
 
-        Map<String, Boolean> settings =
-                cache.computeIfAbsent(
-                        uuid,
-                        key -> new ConcurrentHashMap<>()
-                );
+        Map<String, Boolean> settings = cache.get(uuid);
+
+        if (settings == null) {
+            loadPlayer(player);
+            settings = cache.get(uuid);
+        }
 
         settings.put(setting, value);
 
@@ -64,14 +77,9 @@ public class SettingsManager {
         );
     }
 
-    public boolean toggleSetting(
-            Player player,
-            String setting
-    ) {
+    public boolean toggleSetting(Player player, String setting) {
         boolean newValue = !getSetting(player, setting);
-
         setSetting(player, setting, newValue);
-
         return newValue;
     }
 
