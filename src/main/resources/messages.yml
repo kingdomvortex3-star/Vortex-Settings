@@ -1,0 +1,17 @@
+
+prefix: "&8[&5VortexSettings&8] &r"
+
+general:
+  no-permission: "%prefix%&cKamu tidak memiliki izin."
+  players-only: "%prefix%&cPerintah ini hanya bisa digunakan pemain."
+  player-not-found: "%prefix%&cPemain tidak ditemukan."
+  reloaded: "%prefix%&aKonfigurasi berhasil dimuat ulang."
+  error: "%prefix%&cTerjadi kesalahan. Periksa console server."
+
+settings:
+  enabled: "%prefix%&a%setting% berhasil diaktifkan."
+  disabled: "%prefix%&c%setting% berhasil dinonaktifkan."
+
+mob:
+  enabled: "%prefix%&aMob Disabled aktif. Spawn mob akan dibatasi dalam radius %radius% blok di sekitarmu."
+  disabled: "%prefix%&cMob Disabled dinonaktifkan."
