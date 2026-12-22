@@ -5,6 +5,8 @@ import id.vortexworld.vortexsettings.config.ConfigManager;
 import id.vortexworld.vortexsettings.database.DatabaseManager;
 import id.vortexworld.vortexsettings.database.PlayerRepository;
 import id.vortexworld.vortexsettings.manager.SettingsManager;
+import id.vortexworld.vortexsettings.mobs.MobManager;
+import id.vortexworld.vortexsettings.mobs.MobListener;
 
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -16,6 +18,7 @@ public final class VortexSettings extends JavaPlugin {
     private DatabaseManager databaseManager;
     private PlayerRepository playerRepository;
     private SettingsManager settingsManager;
+    private MobManager mobManager;
 
     @Override
     public void onEnable() {
@@ -44,14 +47,30 @@ public final class VortexSettings extends JavaPlugin {
 
         settingsManager = new SettingsManager(this);
 
-        getLogger().info("VortexSettings enabled successfully!");
+        // Mob System
+        mobManager = new MobManager(this);
+
+        getServer().getPluginManager().registerEvents(
+                new MobListener(mobManager),
+                this
+        );
+
+        getLogger().info("--------------------------------");
+        getLogger().info("VortexSettings enabled!");
         getLogger().info("Developer: Vortex Teams");
+        getLogger().info("Database: SQLite");
+        getLogger().info("Mob System: Enabled");
+        getLogger().info("--------------------------------");
     }
 
     @Override
     public void onDisable() {
         if (databaseManager != null) {
             databaseManager.close();
+        }
+
+        if (instance == this) {
+            instance = null;
         }
 
         getLogger().info("VortexSettings disabled.");
@@ -81,5 +100,9 @@ public final class VortexSettings extends JavaPlugin {
 
     public SettingsManager getSettingsManager() {
         return settingsManager;
+    }
+
+    public MobManager getMobManager() {
+        return mobManager;
     }
 }
