@@ -1,0 +1,130 @@
+
+main:
+  title: "&8ᴠᴏʀᴛᴇx ѕᴇᴛᴛɪɴɢѕ"
+  rows: 6
+
+  items:
+    public-chat:
+      slot: 10
+      material: BOOK
+      name: "&aPublic Chat"
+      lore:
+        - "&7Atur pesan chat publik."
+        - ""
+        - "&fStatus: %status%"
+        - "&eKlik untuk mengubah."
+
+    private-messages:
+      slot: 11
+      material: PAPER
+      name: "&aPrivate Message"
+      lore:
+        - "&7Atur pesan pribadi."
+        - ""
+        - "&fStatus: %status%"
+        - "&eKlik untuk mengubah."
+
+    tpa:
+      slot: 12
+      material: ENDER_PEARL
+      name: "&aTPA Requests"
+      lore:
+        - "&7Atur permintaan teleport."
+        - ""
+        - "&fStatus: %status%"
+        - "&eKlik untuk mengubah."
+
+    mobs:
+      slot: 13
+      material: SPAWNER
+      name: "&cMob Disabled"
+      lore:
+        - "&7Batasi spawn mob di sekitarmu."
+        - "&7Radius: %radius% blok"
+        - ""
+        - "&fStatus: %status%"
+        - "&eKlik untuk mengubah."
+
+    baltop:
+      slot: 14
+      material: GOLD_INGOT
+      name: "&6Baltop"
+      lore:
+        - "&7Lihat leaderboard uang."
+        - ""
+        - "&eKlik untuk membuka."
+
+    notifications:
+      slot: 15
+      material: BELL
+      name: "&eNotifications"
+      lore:
+        - "&7Atur notifikasi server."
+        - ""
+        - "&fStatus: %status%"
+        - "&eKlik untuk mengubah."
+
+    scoreboard:
+      slot: 16
+      material: PAINTING
+      name: "&bScoreboard"
+      lore:
+        - "&7Atur tampilan scoreboard."
+        - ""
+        - "&fStatus: %status%"
+        - "&eKlik untuk mengubah."
+
+    sounds:
+      slot: 19
+      material: NOTE_BLOCK
+      name: "&dSounds"
+      lore:
+        - "&7Atur suara notifikasi."
+        - ""
+        - "&fStatus: %status%"
+        - "&eKlik untuk mengubah."
+
+    auction:
+      slot: 20
+      material: CHEST
+      name: "&6Auction"
+      lore:
+        - "&7Atur notifikasi auction."
+        - ""
+        - "&fStatus: %status%"
+        - "&eKlik untuk mengubah."
+
+    payments:
+      slot: 21
+      material: EMERALD
+      name: "&aPayments"
+      lore:
+        - "&7Atur notifikasi pembayaran."
+        - ""
+        - "&fStatus: %status%"
+        - "&eKlik untuk mengubah."
+
+    homes:
+      slot: 22
+      material: RED_BED
+      name: "&cHome System"
+      lore:
+        - "&7Kelola lokasi home."
+        - ""
+        - "&eKlik untuk membuka."
+
+    teams:
+      slot: 23
+      material: PLAYER_HEAD
+      name: "&bTeams System"
+      lore:
+        - "&7Kelola tim dan anggota."
+        - ""
+        - "&eKlik untuk membuka."
+
+    close:
+      slot: 49
+      material: BARRIER
+      name: "&cTutup"
+      lore:
+        - "&7Tutup menu pengaturan."
