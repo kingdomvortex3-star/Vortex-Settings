@@ -26,6 +26,36 @@ commands:
     aliases:
       - mobsettings
 
+  msg:
+    description: Send a private message
+    usage: /msg <player> <message>
+    aliases:
+      - message
+      - tell
+      - whisper
+
+  reply:
+    description: Reply to a private message
+    usage: /reply <message>
+    aliases:
+      - r
+
+  tpa:
+    description: Request teleport to a player
+    usage: /tpa <player>
+
+  tpaccept:
+    description: Accept a teleport request
+    usage: /tpaccept
+    aliases:
+      - tpyes
+
+  tpdeny:
+    description: Deny a teleport request
+    usage: /tpdeny
+    aliases:
+      - tpno
+
 permissions:
   vortexsettings.admin:
     description: Access VortexSettings administration
