@@ -10,13 +10,27 @@ commands:
   settings:
     description: Open player settings
     usage: /settings
+    aliases:
+      - setting
+      - set
 
   vsettings:
     description: VortexSettings administration
     usage: /vsettings
+    aliases:
+      - vortexsettings
+
+  mobsetting:
+    description: Toggle personal mob protection
+    usage: /mobsetting
+    aliases:
+      - mobsettings
 
 permissions:
   vortexsettings.admin:
+    description: Access VortexSettings administration
     default: op
+
   vortexsettings.player:
+    description: Access player settings
     default: true
