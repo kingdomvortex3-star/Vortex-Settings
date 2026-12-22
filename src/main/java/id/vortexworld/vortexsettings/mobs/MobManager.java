@@ -37,6 +37,13 @@ public class MobManager {
         );
     }
 
+    public int getRadius() {
+        return Math.max(
+                0,
+                plugin.getConfig().getInt("mob-settings.radius", 32)
+        );
+    }
+
     public boolean shouldBlockMobSpawn(Location location) {
         if (!plugin.getConfig().getBoolean("mob-settings.enabled", true)) {
             return false;
@@ -53,12 +60,7 @@ public class MobManager {
             return false;
         }
 
-        double radius = Math.max(
-                0,
-                plugin.getConfig().getDouble("mob-settings.radius", 32.0)
-        );
-
-        double radiusSquared = radius * radius;
+        double radiusSquared = getRadius() * (double) getRadius();
 
         for (Player player : world.getPlayers()) {
             if (!isDisabled(player)) {
