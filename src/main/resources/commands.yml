@@ -1,0 +1,23 @@
+
+commands:
+  settings:
+    enabled: true
+    name: settings
+    aliases:
+      - setting
+      - set
+    permission: vortexsettings.player
+
+  admin:
+    enabled: true
+    name: vsettings
+    aliases:
+      - vortexsettings
+    permission: vortexsettings.admin
+
+  mob:
+    enabled: true
+    name: mobsetting
+    aliases:
+      - mobsettings
+    permission: vortexsettings.player
