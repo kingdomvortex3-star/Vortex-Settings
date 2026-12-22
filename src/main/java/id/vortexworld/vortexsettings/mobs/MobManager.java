@@ -3,26 +3,23 @@ package id.vortexworld.vortexsettings.mobs;
 
 import id.vortexworld.vortexsettings.VortexSettings;
 
+import org.bukkit.Location;
+import org.bukkit.World;
 import org.bukkit.entity.Player;
-
-import java.util.Map;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
 public class MobManager {
 
     private final VortexSettings plugin;
-
-    private final Map<UUID, MobSettings> settings =
-            new ConcurrentHashMap<>();
 
     public MobManager(VortexSettings plugin) {
         this.plugin = plugin;
     }
 
     public boolean isDisabled(Player player) {
-        return plugin.getSettingsManager()
-                .getSetting(player, "mobs_disabled");
+        return plugin.getSettingsManager().getSetting(
+                player,
+                "mobs_disabled"
+        );
     }
 
     public void setDisabled(Player player, boolean disabled) {
@@ -31,54 +28,45 @@ public class MobManager {
                 "mobs_disabled",
                 disabled
         );
-
-        settings.put(
-                player.getUniqueId(),
-                new MobSettings(player.getUniqueId(), disabled)
-        );
     }
 
     public boolean toggle(Player player) {
-        boolean disabled = !isDisabled(player);
-
-        setDisabled(player, disabled);
-
-        return disabled;
+        return plugin.getSettingsManager().toggleSetting(
+                player,
+                "mobs_disabled"
+        );
     }
 
-    public boolean isPlayerNearby(
-            Player target,
-            Player source,
-            double radius
-    ) {
-        if (!target.getWorld().equals(source.getWorld())) {
+    public boolean shouldBlockMobSpawn(Location location) {
+        if (!plugin.getConfig().getBoolean("mob-settings.enabled", true)) {
             return false;
         }
 
-        return target.getLocation().distanceSquared(
-                source.getLocation()
-        ) <= radius * radius;
-    }
+        World world = location.getWorld();
 
-    public boolean shouldBlockMobSpawn(
-            org.bukkit.Location location
-    ) {
-        if (location.getWorld() == null) {
+        if (world == null) {
             return false;
         }
 
-        double radius = plugin.getConfig().getDouble(
-                "mob-settings.radius",
-                32.0
+        if (!plugin.getConfig().getStringList("mob-settings.worlds")
+                .contains(world.getName())) {
+            return false;
+        }
+
+        double radius = Math.max(
+                0,
+                plugin.getConfig().getDouble("mob-settings.radius", 32.0)
         );
 
-        for (Player player : location.getWorld().getPlayers()) {
+        double radiusSquared = radius * radius;
+
+        for (Player player : world.getPlayers()) {
             if (!isDisabled(player)) {
                 continue;
             }
 
             if (player.getLocation().distanceSquared(location)
-                    <= radius * radius) {
+                    <= radiusSquared) {
                 return true;
             }
         }
