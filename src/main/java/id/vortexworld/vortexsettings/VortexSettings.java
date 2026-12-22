@@ -4,9 +4,11 @@ package id.vortexworld.vortexsettings;
 import id.vortexworld.vortexsettings.config.ConfigManager;
 import id.vortexworld.vortexsettings.database.DatabaseManager;
 import id.vortexworld.vortexsettings.database.PlayerRepository;
+import id.vortexworld.vortexsettings.listener.PlayerJoinListener;
+import id.vortexworld.vortexsettings.listener.PlayerQuitListener;
 import id.vortexworld.vortexsettings.manager.SettingsManager;
-import id.vortexworld.vortexsettings.mobs.MobManager;
 import id.vortexworld.vortexsettings.mobs.MobListener;
+import id.vortexworld.vortexsettings.mobs.MobManager;
 
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -25,7 +27,6 @@ public final class VortexSettings extends JavaPlugin {
         instance = this;
 
         saveDefaultConfig();
-
         saveResourceIfMissing("messages.yml");
         saveResourceIfMissing("gui.yml");
         saveResourceIfMissing("commands.yml");
@@ -37,34 +38,58 @@ public final class VortexSettings extends JavaPlugin {
         databaseManager = new DatabaseManager(this);
 
         if (!databaseManager.connect()) {
-            getLogger().severe("Database connection failed!");
+            getLogger().severe("Database connection failed. Disabling plugin.");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
 
         playerRepository = new PlayerRepository(databaseManager);
-        playerRepository.createTables();
+
+        try {
+            playerRepository.createTables();
+        } catch (Exception exception) {
+            getLogger().severe("Failed to initialize database tables.");
+            exception.printStackTrace();
+            databaseManager.close();
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
 
         settingsManager = new SettingsManager(this);
-
-        // Mob System
         mobManager = new MobManager(this);
+
+        getServer().getPluginManager().registerEvents(
+                new PlayerJoinListener(settingsManager),
+                this
+        );
+
+        getServer().getPluginManager().registerEvents(
+                new PlayerQuitListener(settingsManager),
+                this
+        );
 
         getServer().getPluginManager().registerEvents(
                 new MobListener(mobManager),
                 this
         );
 
+        // Load players who are already online during plugin reload.
+        getServer().getOnlinePlayers().forEach(settingsManager::loadPlayer);
+
         getLogger().info("--------------------------------");
         getLogger().info("VortexSettings enabled!");
         getLogger().info("Developer: Vortex Teams");
         getLogger().info("Database: SQLite");
-        getLogger().info("Mob System: Enabled");
+        getLogger().info("Mob protection: Enabled");
         getLogger().info("--------------------------------");
     }
 
     @Override
     public void onDisable() {
+        if (settingsManager != null) {
+            settingsManager.clearCache();
+        }
+
         if (databaseManager != null) {
             databaseManager.close();
         }
