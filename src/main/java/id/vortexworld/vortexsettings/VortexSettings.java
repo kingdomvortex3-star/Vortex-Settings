@@ -1,6 +1,9 @@
 
 package id.vortexworld.vortexsettings;
 
+import id.vortexworld.vortexsettings.chat.ChatListener;
+import id.vortexworld.vortexsettings.chat.PrivateMessageManager;
+import id.vortexworld.vortexsettings.chat.PublicChatManager;
 import id.vortexworld.vortexsettings.command.CommandManager;
 import id.vortexworld.vortexsettings.config.ConfigManager;
 import id.vortexworld.vortexsettings.database.DatabaseManager;
@@ -12,6 +15,8 @@ import id.vortexworld.vortexsettings.listener.PlayerQuitListener;
 import id.vortexworld.vortexsettings.manager.SettingsManager;
 import id.vortexworld.vortexsettings.mobs.MobListener;
 import id.vortexworld.vortexsettings.mobs.MobManager;
+import id.vortexworld.vortexsettings.tpa.TpaListener;
+import id.vortexworld.vortexsettings.tpa.TpaManager;
 
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -26,6 +31,9 @@ public final class VortexSettings extends JavaPlugin {
     private MobManager mobManager;
     private GUIManager guiManager;
     private CommandManager commandManager;
+    private PublicChatManager publicChatManager;
+    private PrivateMessageManager privateMessageManager;
+    private TpaManager tpaManager;
 
     @Override
     public void onEnable() {
@@ -64,6 +72,9 @@ public final class VortexSettings extends JavaPlugin {
         mobManager = new MobManager(this);
         guiManager = new GUIManager(this);
         commandManager = new CommandManager(this);
+        publicChatManager = new PublicChatManager(this);
+        privateMessageManager = new PrivateMessageManager(this);
+        tpaManager = new TpaManager(this);
 
         getServer().getPluginManager().registerEvents(
                 new PlayerJoinListener(settingsManager),
@@ -85,7 +96,21 @@ public final class VortexSettings extends JavaPlugin {
                 this
         );
 
-        commandManager.registerCommands(guiManager);
+        getServer().getPluginManager().registerEvents(
+                new ChatListener(publicChatManager),
+                this
+        );
+
+        getServer().getPluginManager().registerEvents(
+                new TpaListener(tpaManager),
+                this
+        );
+
+        commandManager.registerCommands(
+                guiManager,
+                privateMessageManager,
+                tpaManager
+        );
 
         getServer().getOnlinePlayers().forEach(
                 settingsManager::loadPlayer
@@ -97,6 +122,9 @@ public final class VortexSettings extends JavaPlugin {
         getLogger().info("Database: SQLite");
         getLogger().info("Settings GUI: Enabled");
         getLogger().info("Mob protection: Enabled");
+        getLogger().info("Public Chat: Enabled");
+        getLogger().info("Private Message: Enabled");
+        getLogger().info("TPA System: Enabled");
         getLogger().info("--------------------------------");
     }
 
@@ -153,5 +181,17 @@ public final class VortexSettings extends JavaPlugin {
 
     public CommandManager getCommandManager() {
         return commandManager;
+    }
+
+    public PublicChatManager getPublicChatManager() {
+        return publicChatManager;
+    }
+
+    public PrivateMessageManager getPrivateMessageManager() {
+        return privateMessageManager;
+    }
+
+    public TpaManager getTpaManager() {
+        return tpaManager;
     }
 }
