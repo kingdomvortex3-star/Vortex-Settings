@@ -1,9 +1,12 @@
 
 package id.vortexworld.vortexsettings;
 
+import id.vortexworld.vortexsettings.command.CommandManager;
 import id.vortexworld.vortexsettings.config.ConfigManager;
 import id.vortexworld.vortexsettings.database.DatabaseManager;
 import id.vortexworld.vortexsettings.database.PlayerRepository;
+import id.vortexworld.vortexsettings.gui.GUIListener;
+import id.vortexworld.vortexsettings.gui.GUIManager;
 import id.vortexworld.vortexsettings.listener.PlayerJoinListener;
 import id.vortexworld.vortexsettings.listener.PlayerQuitListener;
 import id.vortexworld.vortexsettings.manager.SettingsManager;
@@ -21,6 +24,8 @@ public final class VortexSettings extends JavaPlugin {
     private PlayerRepository playerRepository;
     private SettingsManager settingsManager;
     private MobManager mobManager;
+    private GUIManager guiManager;
+    private CommandManager commandManager;
 
     @Override
     public void onEnable() {
@@ -38,7 +43,7 @@ public final class VortexSettings extends JavaPlugin {
         databaseManager = new DatabaseManager(this);
 
         if (!databaseManager.connect()) {
-            getLogger().severe("Database connection failed. Disabling plugin.");
+            getLogger().severe("Database connection failed.");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
@@ -48,7 +53,7 @@ public final class VortexSettings extends JavaPlugin {
         try {
             playerRepository.createTables();
         } catch (Exception exception) {
-            getLogger().severe("Failed to initialize database tables.");
+            getLogger().severe("Database initialization failed.");
             exception.printStackTrace();
             databaseManager.close();
             getServer().getPluginManager().disablePlugin(this);
@@ -57,6 +62,8 @@ public final class VortexSettings extends JavaPlugin {
 
         settingsManager = new SettingsManager(this);
         mobManager = new MobManager(this);
+        guiManager = new GUIManager(this);
+        commandManager = new CommandManager(this);
 
         getServer().getPluginManager().registerEvents(
                 new PlayerJoinListener(settingsManager),
@@ -73,13 +80,22 @@ public final class VortexSettings extends JavaPlugin {
                 this
         );
 
-        // Load players who are already online during plugin reload.
-        getServer().getOnlinePlayers().forEach(settingsManager::loadPlayer);
+        getServer().getPluginManager().registerEvents(
+                new GUIListener(this, guiManager, mobManager),
+                this
+        );
+
+        commandManager.registerCommands(guiManager);
+
+        getServer().getOnlinePlayers().forEach(
+                settingsManager::loadPlayer
+        );
 
         getLogger().info("--------------------------------");
         getLogger().info("VortexSettings enabled!");
         getLogger().info("Developer: Vortex Teams");
         getLogger().info("Database: SQLite");
+        getLogger().info("Settings GUI: Enabled");
         getLogger().info("Mob protection: Enabled");
         getLogger().info("--------------------------------");
     }
@@ -129,5 +145,13 @@ public final class VortexSettings extends JavaPlugin {
 
     public MobManager getMobManager() {
         return mobManager;
+    }
+
+    public GUIManager getGuiManager() {
+        return guiManager;
+    }
+
+    public CommandManager getCommandManager() {
+        return commandManager;
     }
 }
