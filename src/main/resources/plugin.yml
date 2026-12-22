@@ -1,0 +1,22 @@
+
+name: VortexSettings
+version: 1.0.0
+main: id.vortexworld.vortexsettings.VortexSettings
+api-version: '26.3'
+author: Vortex Teams
+description: Advanced Player Settings System
+
+commands:
+  settings:
+    description: Open player settings
+    usage: /settings
+
+  vsettings:
+    description: VortexSettings administration
+    usage: /vsettings
+
+permissions:
+  vortexsettings.admin:
+    default: op
+  vortexsettings.player:
+    default: true
