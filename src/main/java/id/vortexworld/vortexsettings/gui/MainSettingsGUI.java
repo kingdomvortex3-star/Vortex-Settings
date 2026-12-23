@@ -50,6 +50,10 @@ public class MainSettingsGUI {
                     continue;
                 }
 
+                if (!plugin.getMenuCommandManager().isEnabled(key)) {
+                    continue;
+                }
+
                 int slot = section.getInt("slot", -1);
 
                 if (slot < 0 || slot >= inventory.getSize()) {
@@ -68,11 +72,9 @@ public class MainSettingsGUI {
 
                 List<String> lore = section.getStringList("lore");
 
-                lore.replaceAll(line -> replacePlaceholders(
-                        player,
-                        key,
-                        line
-                ));
+                lore.replaceAll(line ->
+                        replacePlaceholders(player, key, line)
+                );
 
                 name = replacePlaceholders(player, key, name);
 
@@ -108,6 +110,11 @@ public class MainSettingsGUI {
                                 32
                         )
                 )
+        );
+
+        text = text.replace(
+                "%player%",
+                player.getName()
         );
 
         return text;
