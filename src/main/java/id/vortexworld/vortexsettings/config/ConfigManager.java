@@ -13,6 +13,7 @@ import java.util.Map;
 public class ConfigManager {
 
     private final VortexSettings plugin;
+
     private final Map<String, FileConfiguration> configurations =
             new HashMap<>();
 
@@ -27,6 +28,7 @@ public class ConfigManager {
         load("gui.yml");
         load("commands.yml");
         load("database.yml");
+        load("menu-commands.yml");
     }
 
     public void load(String name) {
@@ -37,7 +39,11 @@ public class ConfigManager {
         }
 
         files.put(name, file);
-        configurations.put(name, YamlConfiguration.loadConfiguration(file));
+
+        configurations.put(
+                name,
+                YamlConfiguration.loadConfiguration(file)
+        );
     }
 
     public FileConfiguration get(String name) {
