@@ -56,6 +56,17 @@ public class GUIListener implements Listener {
             return;
         }
 
+        if (!plugin.getMenuCommandManager().isEnabled(key)) {
+            player.sendMessage(
+                    guiManager.color("&cMenu ini sedang dinonaktifkan.")
+            );
+            return;
+        }
+
+        if (plugin.getMenuCommandManager().execute(player, key)) {
+            return;
+        }
+
         switch (key) {
             case "public-chat" ->
                     toggle(player, "public_chat", "Public Chat");
@@ -94,21 +105,21 @@ public class GUIListener implements Listener {
             case "baltop" ->
                     player.sendMessage(
                             guiManager.color(
-                                    "&cBaltop belum tersedia. Fitur ini akan dibuat pada bagian leaderboard."
+                                    "&cBaltop belum tersedia. Atur action COMMAND untuk memakai plugin leaderboard lain."
                             )
                     );
 
             case "homes" ->
                     player.sendMessage(
                             guiManager.color(
-                                    "&cHome System akan tersedia pada bagian Home."
+                                    "&cHome System belum tersedia pada versi ini. Kamu bisa menghubungkannya melalui action COMMAND."
                             )
                     );
 
             case "teams" ->
                     player.sendMessage(
                             guiManager.color(
-                                    "&cTeams System akan tersedia pada bagian Teams."
+                                    "&cTeams System belum tersedia pada versi ini. Kamu bisa menghubungkannya melalui action COMMAND."
                             )
                     );
 
@@ -161,7 +172,10 @@ public class GUIListener implements Listener {
 
         String message = plugin.getConfigManager()
                 .get("messages.yml")
-                .getString(path, "%prefix%&f%setting%: %status%");
+                .getString(
+                        path,
+                        "%prefix%&f%setting%: %status%"
+                );
 
         message = message
                 .replace("%prefix%", prefix)
