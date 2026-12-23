@@ -1,0 +1,86 @@
+
+settings-menu:
+
+  public-chat:
+    enabled: true
+    action: INTERNAL
+    command: "chat toggle"
+    executor: PLAYER
+    close-inventory: false
+
+  private-messages:
+    enabled: true
+    action: INTERNAL
+    command: "msg toggle"
+    executor: PLAYER
+    close-inventory: false
+
+  tpa:
+    enabled: true
+    action: INTERNAL
+    command: "tpa toggle"
+    executor: PLAYER
+    close-inventory: false
+
+  mobs:
+    enabled: true
+    action: INTERNAL
+    command: "mobsetting"
+    executor: PLAYER
+    close-inventory: false
+
+  baltop:
+    enabled: true
+    action: COMMAND
+    command: "baltop"
+    executor: PLAYER
+    close-inventory: true
+
+  notifications:
+    enabled: true
+    action: INTERNAL
+    command: "notifications"
+    executor: PLAYER
+    close-inventory: false
+
+  scoreboard:
+    enabled: true
+    action: COMMAND
+    command: "scoreboard toggle"
+    executor: PLAYER
+    close-inventory: true
+
+  sounds:
+    enabled: true
+    action: INTERNAL
+    command: "sounds toggle"
+    executor: PLAYER
+    close-inventory: false
+
+  auction:
+    enabled: true
+    action: INTERNAL
+    command: "ah"
+    executor: PLAYER
+    close-inventory: true
+
+  payments:
+    enabled: true
+    action: INTERNAL
+    command: "pay"
+    executor: PLAYER
+    close-inventory: true
+
+  homes:
+    enabled: true
+    action: COMMAND
+    command: "home"
+    executor: PLAYER
+    close-inventory: true
+
+  teams:
+    enabled: true
+    action: COMMAND
+    command: "team"
+    executor: PLAYER
+    close-inventory: true
