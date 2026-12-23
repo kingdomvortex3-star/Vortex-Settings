@@ -7,6 +7,7 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class MainSettingsGUI {
@@ -25,9 +26,14 @@ public class MainSettingsGUI {
     public void open(Player player) {
         var config = plugin.getConfigManager().get("gui.yml");
 
+        if (config == null) {
+            player.sendMessage("&cGUI configuration tidak ditemukan.");
+            return;
+        }
+
         String title = config.getString(
                 "main.title",
-                "&8ᴠᴏʀᴛᴇx ѕᴇᴛᴛɪɴɢѕ"
+                "&8Vortex Settings"
         );
 
         int rows = config.getInt("main.rows", 6);
@@ -43,14 +49,16 @@ public class MainSettingsGUI {
 
         if (items != null) {
             for (String key : items.getKeys(false)) {
+
+                // Sembunyikan menu yang dinonaktifkan.
+                if (!plugin.getMenuCommandManager().isEnabled(key)) {
+                    continue;
+                }
+
                 ConfigurationSection section =
                         items.getConfigurationSection(key);
 
                 if (section == null) {
-                    continue;
-                }
-
-                if (!plugin.getMenuCommandManager().isEnabled(key)) {
                     continue;
                 }
 
@@ -70,7 +78,9 @@ public class MainSettingsGUI {
                         "&cUnknown"
                 );
 
-                List<String> lore = section.getStringList("lore");
+                List<String> lore = new ArrayList<>(
+                        section.getStringList("lore")
+                );
 
                 lore.replaceAll(line ->
                         replacePlaceholders(player, key, line)
@@ -104,16 +114,16 @@ public class MainSettingsGUI {
 
         text = text.replace(
                 "%radius%",
-                String.valueOf(
-                        plugin.getConfig().getInt(
-                                "mob-settings.radius",
-                                32
-                        )
-                )
+                String.valueOf(plugin.getMobManager().getRadius())
         );
 
         text = text.replace(
                 "%player%",
+                player.getName()
+        );
+
+        text = text.replace(
+                "{player}",
                 player.getName()
         );
 
