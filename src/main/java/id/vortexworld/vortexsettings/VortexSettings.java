@@ -12,6 +12,7 @@ import id.vortexworld.vortexsettings.gui.GUIListener;
 import id.vortexworld.vortexsettings.gui.GUIManager;
 import id.vortexworld.vortexsettings.listener.PlayerJoinListener;
 import id.vortexworld.vortexsettings.listener.PlayerQuitListener;
+import id.vortexworld.vortexsettings.manager.MenuCommandManager;
 import id.vortexworld.vortexsettings.manager.SettingsManager;
 import id.vortexworld.vortexsettings.mobs.MobListener;
 import id.vortexworld.vortexsettings.mobs.MobManager;
@@ -28,6 +29,7 @@ public final class VortexSettings extends JavaPlugin {
     private DatabaseManager databaseManager;
     private PlayerRepository playerRepository;
     private SettingsManager settingsManager;
+    private MenuCommandManager menuCommandManager;
     private MobManager mobManager;
     private GUIManager guiManager;
     private CommandManager commandManager;
@@ -40,10 +42,12 @@ public final class VortexSettings extends JavaPlugin {
         instance = this;
 
         saveDefaultConfig();
+
         saveResourceIfMissing("messages.yml");
         saveResourceIfMissing("gui.yml");
         saveResourceIfMissing("commands.yml");
         saveResourceIfMissing("database.yml");
+        saveResourceIfMissing("menu-commands.yml");
 
         configManager = new ConfigManager(this);
         configManager.loadAll();
@@ -63,15 +67,19 @@ public final class VortexSettings extends JavaPlugin {
         } catch (Exception exception) {
             getLogger().severe("Database initialization failed.");
             exception.printStackTrace();
+
             databaseManager.close();
+
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
 
         settingsManager = new SettingsManager(this);
+        menuCommandManager = new MenuCommandManager(this);
         mobManager = new MobManager(this);
         guiManager = new GUIManager(this);
         commandManager = new CommandManager(this);
+
         publicChatManager = new PublicChatManager(this);
         privateMessageManager = new PrivateMessageManager(this);
         tpaManager = new TpaManager(this);
@@ -121,6 +129,7 @@ public final class VortexSettings extends JavaPlugin {
         getLogger().info("Developer: Vortex Teams");
         getLogger().info("Database: SQLite");
         getLogger().info("Settings GUI: Enabled");
+        getLogger().info("Menu Command System: Enabled");
         getLogger().info("Mob protection: Enabled");
         getLogger().info("Public Chat: Enabled");
         getLogger().info("Private Message: Enabled");
@@ -169,6 +178,10 @@ public final class VortexSettings extends JavaPlugin {
 
     public SettingsManager getSettingsManager() {
         return settingsManager;
+    }
+
+    public MenuCommandManager getMenuCommandManager() {
+        return menuCommandManager;
     }
 
     public MobManager getMobManager() {
